@@ -1,0 +1,54 @@
+@use "../abstracts/variables" as var;
+@use "../abstracts/mixins" as mix;
+
+.projects {
+  margin-top: var.$spacing-xl;
+  
+  .card {
+    @include mix.slide-up(20px, 0.5s);
+    height: 100%;
+    
+    // Animación escalonada
+    @for $i from 1 through 4 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{$i * 0.15}s;
+      }
+    }
+    
+    h3 {
+      color: var.$secondary-color;
+      margin-bottom: var.$spacing-sm;
+    }
+    
+    p {
+      line-height: 1.8;
+      margin-bottom: var.$spacing-sm;
+    }
+    
+    ul {
+      list-style: none;
+      padding-left: 0;
+      
+      li {
+        padding: var.$spacing-xs 0;
+        color: var.$text-secondary;
+        position: relative;
+        padding-left: var.$spacing-md;
+        
+        &::before {
+          content: '✓';
+          position: absolute;
+          left: 0;
+          color: var.$secondary-color;
+          font-weight: bold;
+        }
+      }
+    }
+    
+    // Efecto de hover más pronunciado
+    &:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 8px 24px rgba(244, 162, 97, 0.2);
+    }
+  }
+}

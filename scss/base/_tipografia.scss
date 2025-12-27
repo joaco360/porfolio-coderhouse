@@ -1,0 +1,43 @@
+@use "../abstracts/variables" as var;
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: var.$spacing-sm;
+  color: var.$text-color;
+}
+
+h1 {
+  font-size: var.$font-size-xxl;
+  
+  @media (max-width: var.$breakpoint-md) {
+    font-size: var.$font-size-xl;
+  }
+}
+
+h2 {
+  font-size: var.$font-size-xl;
+  margin-bottom: var.$spacing-md;
+  
+  @media (max-width: var.$breakpoint-md) {
+    font-size: var.$font-size-lg;
+  }
+}
+
+h3 {
+  font-size: var.$font-size-lg;
+}
+
+p {
+  margin-bottom: var.$spacing-sm;
+  color: var.$text-secondary;
+  line-height: 1.8;
+}
+
+a {
+  transition: color var.$transition-base;
+  
+  &:hover {
+    color: var.$secondary-color;
+  }
+}

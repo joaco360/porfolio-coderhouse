@@ -1,0 +1,488 @@
+@charset "UTF-8";
+.card {
+  padding: 1.5rem;
+  border-radius: 8px;
+  background-color: #2c2c2c;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn, .btn-secondary {
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #1a1a1a;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 768px) {
+  h2 {
+    font-size: 1.25rem;
+  }
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: #a0a0a0;
+  line-height: 1.8;
+}
+
+a {
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: #f4a261;
+}
+
+.header {
+  background-color: #1e1e1e;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.header .nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+@media (max-width: 768px) {
+  .header .nav {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+.header .logo {
+  font-size: 2rem;
+  color: #f4a261;
+  margin: 0;
+  transition: transform 0.3s ease;
+}
+.header .logo:hover {
+  transform: scale(1.1);
+}
+.header .nav__list {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .header .nav__list {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+  }
+}
+.header .nav__list a {
+  color: #ffffff;
+  font-weight: 500;
+  position: relative;
+  padding: 0.5rem 0;
+}
+.header .nav__list a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #f4a261;
+  transition: width 0.3s ease;
+}
+.header .nav__list a:hover::after, .header .nav__list a.active::after {
+  width: 100%;
+}
+.header .nav__list a:hover {
+  color: #f4a261;
+}
+
+.footer {
+  text-align: center;
+  padding: 2rem;
+  background-color: #1e1e1e;
+  color: #ffffff;
+  margin-top: auto;
+  border-top: 1px solid #2c2c2c;
+}
+.footer p {
+  margin: 0;
+  color: #a0a0a0;
+  font-size: 0.875rem;
+}
+
+.btn {
+  background-color: #f4a261;
+  color: #1e1e1e;
+  font-weight: 600;
+}
+.btn:hover {
+  background-color: #e76f51;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(244, 162, 97, 0.3);
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #f4a261;
+  border: 2px solid #f4a261;
+}
+.btn-secondary:hover {
+  background-color: #f4a261;
+  color: #1e1e1e;
+}
+
+.btn-sm {
+  padding: 0.75rem 1rem;
+}
+
+.btn-md {
+  padding: 1rem 1.5rem;
+}
+
+.btn-lg {
+  padding: 1.25rem 2rem;
+}
+
+.card {
+  color: #ffffff;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(244, 162, 97, 0.15);
+}
+.card h3 {
+  color: #f4a261;
+  margin-bottom: 1rem;
+}
+
+.main {
+  flex: 1;
+  padding: 2rem;
+  width: 100%;
+}
+
+.hero {
+  padding: 3rem 0;
+  animation: fadeIn 0.8s ease-in;
+}
+.hero .container {
+  max-width: 1200px;
+}
+.hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+}
+@media (max-width: 768px) {
+  .hero h2 {
+    font-size: 2rem;
+  }
+}
+.hero p {
+  font-size: 1.25rem;
+  color: #a0a0a0;
+}
+.hero .hero-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+.hero .hero-image:hover {
+  transform: scale(1.05);
+}
+
+.about {
+  padding: 3rem 0;
+  margin-bottom: 3rem;
+}
+.about .container {
+  max-width: 1200px;
+}
+.about h2 {
+  color: #f4a261;
+}
+.about p {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+.about p:last-child {
+  margin-bottom: 0;
+}
+.about .about-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+.about .about-image:hover {
+  transform: scale(1.05);
+}
+
+.skills {
+  margin-top: 3rem;
+}
+.skills h2 {
+  color: #f4a261;
+}
+.skills .card {
+  animation: slideUp 0.6s ease-out;
+  transform: translateY(30px);
+  opacity: 0;
+  animation-fill-mode: forwards;
+  height: 100%;
+}
+.skills .card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.skills .card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.skills .card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.skills .card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.skills .card:nth-child(5) {
+  animation-delay: 0.5s;
+}
+.skills .card:nth-child(6) {
+  animation-delay: 0.6s;
+}
+.skills .card h3 {
+  font-size: 1.25rem;
+}
+.skills .card p {
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background-color: #2c2c2c;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+.contact-form .form-label {
+  color: #ffffff;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+.contact-form .form-control {
+  padding: 1rem;
+  border: 2px solid #3a3a3a;
+  border-radius: 8px;
+  background-color: #1e1e1e;
+  color: #ffffff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+.contact-form .form-control:focus {
+  outline: none;
+  border-color: #f4a261;
+  box-shadow: 0 0 0 3px rgba(244, 162, 97, 0.1);
+  transform: translateY(-2px);
+  background-color: #1e1e1e;
+  color: #ffffff;
+}
+.contact-form .form-control::placeholder {
+  color: #a0a0a0;
+}
+.contact-form textarea.form-control {
+  min-height: 150px;
+  resize: vertical;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+.contact-form .btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+@media (min-width: 768px) {
+  .contact-form .btn {
+    width: auto;
+    align-self: flex-end;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+.projects {
+  margin-top: 3rem;
+}
+.projects .card {
+  animation: slideUp 0.5s ease-out;
+  transform: translateY(20px);
+  opacity: 0;
+  animation-fill-mode: forwards;
+  height: 100%;
+}
+.projects .card:nth-child(1) {
+  animation-delay: 0.15s;
+}
+.projects .card:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.projects .card:nth-child(3) {
+  animation-delay: 0.45s;
+}
+.projects .card:nth-child(4) {
+  animation-delay: 0.6s;
+}
+.projects .card h3 {
+  color: #f4a261;
+  margin-bottom: 1rem;
+}
+.projects .card p {
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+.projects .card ul {
+  list-style: none;
+  padding-left: 0;
+}
+.projects .card ul li {
+  padding: 0.5rem 0;
+  color: #a0a0a0;
+  position: relative;
+  padding-left: 1.5rem;
+}
+.projects .card ul li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #f4a261;
+  font-weight: bold;
+}
+.projects .card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(244, 162, 97, 0.2);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/*# sourceMappingURL=styles.css.map */

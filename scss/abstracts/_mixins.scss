@@ -1,0 +1,80 @@
+@use "variables" as var;
+
+// Flexbox utilities
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// Grid utilities
+@mixin grid($columns: 1, $gap: 1rem) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  gap: $gap;
+}
+
+// Responsive mixins usando operadores
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: var.$breakpoint-sm) { @content; }
+  }
+  @if $breakpoint == md {
+    @media (min-width: var.$breakpoint-md) { @content; }
+  }
+  @if $breakpoint == lg {
+    @media (min-width: var.$breakpoint-lg) { @content; }
+  }
+  @if $breakpoint == xl {
+    @media (min-width: var.$breakpoint-xl) { @content; }
+  }
+}
+
+// Animaciones
+@mixin fade-in($duration: 0.5s) {
+  animation: fadeIn $duration ease-in;
+}
+
+@mixin slide-up($distance: 20px, $duration: 0.5s) {
+  animation: slideUp $duration ease-out;
+  transform: translateY($distance);
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+// Transformaciones
+@mixin scale-on-hover($scale: 1.05) {
+  transition: transform var.$transition-base;
+  
+  &:hover {
+    transform: scale($scale);
+  }
+}
+
+// Mixin para generar clases de espaciado usando @each
+@mixin generate-spacing($property, $prefix) {
+  $spacings: (
+    'xs': var.$spacing-xs,
+    'sm': var.$spacing-sm,
+    'md': var.$spacing-md,
+    'lg': var.$spacing-lg,
+    'xl': var.$spacing-xl
+  );
+  
+  @each $name, $value in $spacings {
+    .#{$prefix}-#{$name} {
+      #{$property}: $value;
+    }
+  }
+}

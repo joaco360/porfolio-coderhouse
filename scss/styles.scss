@@ -1,0 +1,61 @@
+// Abstracts
+@use 'abstracts/variables' as var;
+@use 'abstracts/mixins';
+@use 'abstracts/extends';
+
+// Base
+@use 'base/reset';
+@use 'base/tipografia';
+
+// Layout
+@use 'layout/header';
+@use 'layout/footer';
+
+// Components
+@use 'components/buttons';
+@use 'components/cards';
+
+// Pages
+@use 'paginas/index';
+@use 'paginas/contacto';
+@use 'paginas/proyectos';
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var.$spacing-md;
+  
+  @media (max-width: var.$breakpoint-md) {
+    padding: 0 var.$spacing-sm;
+  }
+}
+
+// Animaciones globales
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}

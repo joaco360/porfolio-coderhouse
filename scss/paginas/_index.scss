@@ -1,0 +1,107 @@
+@use "../abstracts/variables" as var;
+@use "../abstracts/mixins" as mix;
+
+.main {
+  flex: 1;
+  padding: var.$spacing-lg;
+  width: 100%;
+}
+
+.hero {
+  padding: var.$spacing-xl 0;
+  @include mix.fade-in(0.8s);
+  
+  .container {
+    max-width: 1200px;
+  }
+  
+  h2 {
+    font-size: var.$font-size-xxl;
+    margin-bottom: var.$spacing-md;
+    color: var.$text-color;
+    
+    @media (max-width: var.$breakpoint-md) {
+      font-size: var.$font-size-xl;
+    }
+  }
+  
+  p {
+    font-size: var.$font-size-lg;
+    color: var.$text-secondary;
+  }
+  
+  .hero-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: var.$border-radius-lg;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: transform var.$transition-base;
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.about {
+  padding: var.$spacing-xl 0;
+  margin-bottom: var.$spacing-xl;
+  
+  .container {
+    max-width: 1200px;
+  }
+  
+  h2 {
+    color: var.$secondary-color;
+  }
+  
+  p {
+    font-size: var.$font-size-base;
+    margin-bottom: var.$spacing-md;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  .about-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: var.$border-radius-lg;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: transform var.$transition-base;
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.skills {
+  margin-top: var.$spacing-xl;
+  
+  h2 {
+    color: var.$secondary-color;
+  }
+  
+  .card {
+    @include mix.slide-up(30px, 0.6s);
+    height: 100%;
+    
+    // Animación escalonada para cada card usando operador @for
+    @for $i from 1 through 6 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{$i * 0.1}s;
+      }
+    }
+    
+    h3 {
+      font-size: var.$font-size-lg;
+    }
+    
+    p {
+      font-size: var.$font-size-sm;
+      margin: 0;
+    }
+  }
+}
